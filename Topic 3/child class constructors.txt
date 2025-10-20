@@ -1,0 +1,50 @@
+You can also mention constructors within child classes:
+
+https://www.phptutorial.net/php-oop/php-call-parent-constructor/
+
+Example:
+<?php
+
+// Class Fruit
+class Fruit {
+
+ // Props
+ protected $name; // only available to Strawberry class
+ protected $color; // only available to Strawberry class
+
+ // Constructor
+ public function __construct($name, $color) {
+  $this->name = $name;
+  $this->color = $color;
+ }
+
+ // Methods
+ public function intro() {
+  echo "The fruit is {$this->name} and the color is {$this->color}.\n";
+ }
+}
+
+// Class Strawberry (Inherited from Fruit)
+class Strawberry extends Fruit {
+
+ protected $weight;
+ public function __construct($name, $color, $weight) {
+  parent::__construct($name, $color);
+  $this->weight = $weight;
+ }
+
+ public function message() {
+  echo "Am I a fruit or a berry?\n";
+ }
+
+ public function get_weight() {
+  echo "Weight of Strawberry is {$this->weight}\n";
+ }
+}
+
+$strawberry = new Strawberry("Strawberry", "red", 50);
+$strawberry->message();
+$strawberry->intro();
+$strawberry->get_weight();
+
+?>

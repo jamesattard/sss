@@ -1,0 +1,2 @@
+https://www.javatpoint.com/laravel-template-inheritance
+https://www.w3schools.in/laravel/views
